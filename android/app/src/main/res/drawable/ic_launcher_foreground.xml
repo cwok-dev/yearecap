@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 아이콘: 노란 바탕 위 흰 포춘 쿠키와 짧은 쪽지(2026-12-31 결정). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="-1.51" android:translateY="27.89" android:scaleX="0.122" android:scaleY="0.122">
+        <path android:pathData="M283 192 C283 150 312 111 348 76 C372 52.67 396 42 426 49 C477 60.9 510 94 565 137 C614.5 175.7 649 209 637 235 C625 261 562 262 505.4 247 L521 266 C551 306 543 339 500 332 C457 325 402.6 327.5 354 305 C300 280 283 240 283 192Z" android:fillColor="#FFFFFF"/>
+        <path android:pathData="M283 192 C283 150 312 111 348 76 C372 52.67 396 42 426 49 C477 60.9 510 94 565 137 C614.5 175.7 649 209 637 235 C625 261 562 262 505.4 247" android:strokeColor="#111111" android:strokeWidth="22" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:pathData="M283 192 C283 240 300 280 354 305 C402.6 327.5 457 325 500 332 C543 339 551 306 521 266 C481.4 213.2 399 151 396 101 C394.8 81 412 74 420 90" android:strokeColor="#111111" android:strokeWidth="22" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:pathData="M325 242 C311 276 291 301 262 316 L290 380 C338 356 376 314 396 261" android:fillColor="#FFFFFF" android:strokeColor="#111111" android:strokeWidth="22" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+        <path android:pathData="M283 192 C283 239 355 278 419 283 C454.2 285.75 485 281 511 305" android:fillColor="#FFFFFF" android:strokeColor="#111111" android:strokeWidth="22" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    </group>
+</vector>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<!--
+  이 페이지가 연결할 수 있는 곳을 브라우저가 강제로 제한한다(CSP).
+  connect-src 에 없는 서버로는 어떤 요청도 나가지 않는다.
+  - cdn.jsdelivr.net, huggingface.co, hf.co : 사진을 읽는 도구(코드와 모델)를 내려받는 곳. 사진과 개인 정보는 보내지 않는다.
+  글꼴·그림·문장 묶음은 모두 이 페이지와 같은 곳에서 읽는다.
+-->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self';
+  script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval';
+  style-src 'self' 'unsafe-inline';
+  font-src 'self';
+  img-src 'self' blob: data:;
+  connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co blob: data:;
+  worker-src 'self' blob:;
+  object-src 'none';
+  base-uri 'none';
+  form-action 'none';
+">
+<title>yearecap</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- 선 아이콘. 화면 구성은 와이어프레임을 따른다. -->
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3zM14 8l3 3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 16.500l4.500-4 3.500 3 3-2.500 5 4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5"/><circle cx="12" cy="7.800" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  </g>
+</svg>
+
+<main id="app">
+
+  <!-- YR-0101-01 시작 -->
+  <section class="screen" data-screen="start">
+    <div class="body start">
+      <p class="caption">yearecap</p>
+      <h1 class="display">사진첩으로 돌아보는<br>나의 2026년</h1>
+      <p class="body1">올해 나는 어떤 시간을 보냈을까요?</p>
+      <img class="hero" src="assets/cookie.svg" alt="">
+    </div>
+    <div class="cta"><button class="btn primary" data-action="begin">내 2026 리캡 만들기</button></div>
+  </section>
+
+  <!-- YR-0101-02 사진 읽기 안내 -->
+  <section class="screen" data-screen="intro" hidden>
+    <header class="bar"><button class="icon" data-action="back" aria-label="뒤로"><svg><use href="#i-back"/></svg></button><h2>사진 가져오기</h2><span></span></header>
+    <div class="body" id="introAsk">
+      <h1>2026년 내가 직접 찍은 장면</h1>
+      <p class="body2">사진에서 다음 내용을 찾아 분석해요.</p>
+      <ul class="icon-list">
+        <li><svg><use href="#i-calendar"/></svg>찍은 날짜</li>
+        <li><svg><use href="#i-pin"/></svg>찍은 곳</li>
+        <li><svg><use href="#i-image"/></svg>사진 내용</li>
+      </ul>
+      <p class="callout push"><svg><use href="#i-info"/></svg><span>사진에 관한 정보는 이 디바이스 안에서만 써요. 다른 어떤 서버에도 내보내지 않아요.</span></p>
+      <p class="caption center" id="webNote" hidden>사진이 든 폴더를 고르면 그 안에서 2026년에 찍은 사진만 읽어요.</p>
+    </div>
+    <!-- U2 사진 접근을 허용하지 않음 -->
+    <div class="body state" id="introDenied" hidden>
+      <span class="state-icon"><svg><use href="#i-lock"/></svg></span>
+      <h3>사진을 읽을 수 없어요</h3>
+      <p class="body2">사진 접근을 허용해야 리캡을 만들 수 있어요.<br>설정에서 「사진 및 동영상」을 허용해 주세요.</p>
+      <button class="btn primary mid" data-action="openSettings">설정 열기</button>
+    </div>
+    <div class="cta" id="introCta">
+      <button class="btn primary" data-action="readPhotos" id="readBtn">사진 읽기 시작</button>
+      <button class="btn primary" data-action="pickFolder" id="folderBtn" hidden>사진 폴더 고르기</button>
+      <button class="btn secondary" data-action="pickFiles" id="filesBtn" hidden>사진 여러 장 고르기</button>
+    </div>
+    <input type="file" id="folderInput" webkitdirectory multiple hidden>
+    <input type="file" id="filesInput" accept="image/*" multiple hidden>
+  </section>
+
+  <!-- YR-0201-01 사진 읽는 중 -->
+  <section class="screen" data-screen="reading" hidden>
+    <header class="bar"><button class="icon" data-action="askEnd" aria-label="닫기"><svg><use href="#i-close"/></svg></button><h2>리캡 만드는 중</h2><span></span></header>
+    <div class="body" id="rdWork">
+      <p class="caption" id="rdStep"></p>
+      <h1 id="rdTitle"></h1>
+      <p class="body2" id="rdLead"></p>
+      <div class="progress">
+        <div class="progress-row"><span id="rdCount"></span><b id="rdPct"></b></div>
+        <div class="track" id="rdTrack"><i id="rdFill"></i></div>
+        <p class="caption" id="rdLeft"></p>
+      </div>
+      <div class="group" id="rdSummary" hidden>
+        <h3>모은 사진</h3>
+        <dl class="pairs">
+          <div><dt>2026년에 찍은 사진</dt><dd id="rdPhotos"></dd></div>
+          <div><dt>사진을 찍은 날</dt><dd id="rdDays"></dd></div>
+        </dl>
+      </div>
+      <div class="group" id="rdFound" hidden>
+        <h3>지금까지 찾은 것</h3>
+        <ul class="found" id="rdFoundList"></ul>
+      </div>
+      <button class="callout nav" data-action="openPrep" id="rdPrep" hidden><svg><use href="#i-info"/></svg><span>기다리는 동안 2027년 카드를 준비할 수 있어요</span><svg><use href="#i-next"/></svg></button>
+    </div>
+    <div class="body" id="rdDone" hidden>
+      <p class="caption" id="dnStep"></p>
+      <h1 id="dnTitle"></h1>
+      <p class="body2" id="dnLead"></p>
+      <div class="group" id="dnFound" hidden>
+        <h3>찾은 것</h3>
+        <dl class="pairs" id="dnFoundList"></dl>
+      </div>
+    </div>
+    <div class="cta" id="dnCta" hidden><button class="btn primary" data-action="afterRead" id="dnBtn">다음</button></div>
+  </section>
+
+  <!-- YR-0301-01 2027년 카드 준비 -->
+  <section class="screen" data-screen="prep" hidden>
+    <header class="bar"><button class="icon" data-action="back" aria-label="뒤로"><svg><use href="#i-back"/></svg></button><h2>2027년 카드 준비</h2><span></span></header>
+    <div class="body">
+      <h1>신년은 어떤 해가 되었으면 하나요?</h1>
+      <p class="body2">다음 해의 방향도 함께 보여 드릴게요.</p>
+      <div class="field">
+        <label for="bY">생일</label>
+        <div class="birth">
+          <input id="bY" inputmode="numeric" maxlength="4" placeholder="YYYY" autocomplete="off">
+          <input id="bM" inputmode="numeric" maxlength="2" placeholder="MM" autocomplete="off">
+          <input id="bD" inputmode="numeric" maxlength="2" placeholder="DD" autocomplete="off">
+        </div>
+        <small id="birthHelp">생일은 사주 분석을 위해 사용해요. 개인정보는 저장하지 않아요.</small>
+      </div>
+      <div class="field">
+        <label for="todoInput">2027년에 이어 갈 일</label>
+        <div class="area">
+          <textarea id="todoInput" maxlength="200" placeholder="예: 운전면허 따기, 음악 레슨 계속 받기"></textarea>
+          <small id="todoCount">0/200</small>
+        </div>
+      </div>
+    </div>
+    <div class="cta"><button class="btn primary" data-action="prepDone" id="prepBtn">건너뛰고 리캡 보기</button></div>
+  </section>
+
+  <!-- YR-0401-01 카드 그리는 중 -->
+  <section class="screen" data-screen="drawing" hidden>
+    <div class="body state">
+      <span class="spinner" aria-hidden="true"></span>
+      <h3>카드를 그리고 있어요</h3>
+      <div class="progress wide">
+        <div class="progress-row"><span id="drCount"></span><b id="drPct"></b></div>
+        <div class="track"><i id="drFill"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YR-0401-02 리캡 보기 -->
+  <section class="screen" data-screen="recap" hidden>
+    <header class="story-head">
+      <div class="segs" id="segs"></div>
+      <p>2026 리캡</p>
+    </header>
+    <div class="story" id="story"></div>
+  </section>
+
+  <!-- YR-0501-01 모아 보기 -->
+  <section class="screen" data-screen="gallery" hidden>
+    <header class="bar"><button class="icon" data-action="askEnd" aria-label="닫기"><svg><use href="#i-close"/></svg></button><h2>내 2026 카드</h2><span></span></header>
+    <div class="body">
+      <p class="label">카드 꾸밈</p>
+      <div class="chips" id="themeBar"></div>
+      <p class="label">색</p>
+      <div class="chips" id="colorBar"></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div class="cta"><button class="btn primary" data-action="saveAll" id="saveAllBtn"></button></div>
+  </section>
+
+  <!-- YR-0501-02 카드 고치기 -->
+  <section class="screen" data-screen="edit" hidden>
+    <header class="bar"><button class="icon" data-action="back" aria-label="뒤로"><svg><use href="#i-back"/></svg></button><h2 id="edHead">카드 고치기</h2><span></span></header>
+    <div class="body">
+      <canvas id="edCanvas" class="card-canvas" width="1080" height="1350"></canvas>
+      <div class="pair">
+        <button class="btn secondary mid" data-action="saveCard">저장</button>
+        <button class="btn secondary mid" data-action="shareCard">공유</button>
+      </div>
+      <div id="edForm">
+        <button class="nav-row" data-action="openPhotoSheet"><span>사진</span><em>바꾸기</em><svg><use href="#i-next"/></svg></button>
+        <button class="nav-row" data-action="openKindSheet"><span>종류</span><em id="edKind"></em><svg><use href="#i-next"/></svg></button>
+        <div class="field">
+          <label for="edTitle">제목</label>
+          <div class="clearable">
+            <input id="edTitle" maxlength="16" placeholder=" " autocomplete="off">
+            <button class="clear" data-action="clear" data-target="#edTitle" aria-label="지우기"><svg><use href="#i-close"/></svg></button>
+          </div>
+          <small>공백을 넣어 16자까지 쓸 수 있어요.</small>
+        </div>
+        <div class="field">
+          <label for="edBody">설명</label>
+          <div class="area">
+            <textarea id="edBody" maxlength="75"></textarea>
+            <small id="edBodyCount"></small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cta" id="edFoot"><button class="btn primary" data-action="applyEdit">고친 내용 반영</button></div>
+  </section>
+
+  <!-- YR-0601-01 마무리 -->
+  <section class="screen" data-screen="done" hidden>
+    <div class="body state">
+      <span class="state-icon dark"><svg><use href="#i-check"/></svg></span>
+      <h3>모두 지웠어요</h3>
+      <p class="body2">읽은 사진 정보와 만든 카드를 지웠어요.<br>갤러리에 저장한 카드는 그대로 있어요.</p>
+    </div>
+    <div class="cta"><button class="btn primary" data-action="restart">처음으로</button></div>
+  </section>
+
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- P01 · P03 종류 바꾸기 -->
+<div class="sheet" id="kindSheet" role="dialog" aria-labelledby="kindSheetTitle" hidden>
+  <i class="handle"></i>
+  <div class="sheet-head"><h3 id="kindSheetTitle">종류 바꾸기</h3><button class="icon small" data-action="closeOverlay" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
+  <div class="radios">
+    <div id="kindOptions"></div>
+    <div class="field indent" id="kindCustom" hidden>
+      <div class="clearable">
+        <input id="kindInput" maxlength="8" placeholder=" " autocomplete="off" aria-label="종류 이름">
+        <button class="clear" data-action="clear" data-target="#kindInput" aria-label="지우기"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <small>공백을 넣어 8자까지 쓸 수 있어요.</small>
+    </div>
+  </div>
+  <button class="btn primary" data-action="applyKind">바꾸기</button>
+</div>
+
+<!-- P02 사진 바꾸기 -->
+<div class="sheet tall" id="photoSheet" role="dialog" aria-labelledby="photoSheetTitle" hidden>
+  <i class="handle"></i>
+  <div class="sheet-head"><h3 id="photoSheetTitle">사진 바꾸기</h3><button class="icon small" data-action="closeOverlay" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div>
+  <p class="caption" id="photoSheetLead"></p>
+  <div class="photo-grid" id="photoGrid"></div>
+  <button class="btn primary" data-action="applyPhoto" id="photoApply" disabled>이 사진으로 바꾸기</button>
+</div>
+
+<!-- P01 끝내기 확인 -->
+<div class="dialog" id="endDialog" role="alertdialog" aria-labelledby="endTitle" hidden>
+  <h3 id="endTitle">리캡을 끝낼까요?</h3>
+  <p>끝내면 읽은 사진 정보와 카드를 모두 지워요. 갤러리에 저장한 카드는 남아요.</p>
+  <div class="dialog-actions">
+    <button class="btn secondary" data-action="closeOverlay">취소</button>
+    <button class="btn primary" data-action="endAll">끝내고 지우기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden><svg><use href="#i-check"/></svg><span></span></div>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

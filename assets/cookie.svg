@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500" viewBox="0 0 700 500" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+  <g id="cookie" transform="translate(0 9)" stroke-width="6">
+    <path id="back" d="M283 192 C283 150 312 111 348 76 C372 52.67 396 42 426 49 C477 60.9 510 94 565 137 C614.5 175.7 649 209 637 235 C625 261 562 262 505.4 247"/>
+    <path id="rim" d="M283 192 C283 240 300 280 354 305 C402.6 327.5 457 325 500 332 C543 339 551 306 521 266 C481.4 213.2 399 151 396 101 C394.8 81 412 74 420 90"/>
+    <path id="slip" fill="white" d="M325 242 C296 304 239 326 181 334.7 C134 341.75 97 346 58 378 L104 434 C127 415 148 412 192 406 C280 394 357 353 396 261"/>
+    <path id="lip" fill="white" d="M283 192 C283 239 355 278 419 283 C454.2 285.75 485 281 511 305"/>
+  </g>
+  <g id="lettering" transform="translate(0 9)" stroke-width="3.4">
+    <path id="L01_Y" transform="translate(107.5 389.1) rotate(-28)" d="M-8.3 -12.7 Q-4.8 -5.6 0 0 Q4.3 -6.2 8.6 -13.2 M0 0 L0.1 12.7"/>
+    <path id="L02_O" transform="translate(129.8 380.8) rotate(-18)" d="M-1 -13 C-6 -12.5 -8 -7.5 -8 -1 C-8 7 -5 13.5 0.8 13 C6.7 12.5 8 6 7.6 -1 C7.2 -8 4.5 -13.6 -1 -13Z"/>
+    <path id="L03_U" transform="translate(153.6 375.4) rotate(-12)" d="M-7.8 -13 C-8 1 -8.4 13 0.5 13 C8.7 13 7.6 2 7.3 -13"/>
+    <path id="L04_apostrophe" transform="translate(170.6 371.6) rotate(-6)" d="M1 -14 Q1 -10.6 -1.4 -7.5"/>
+    <path id="L05_L" transform="translate(186.6 370.4) rotate(-7)" d="M-6.2 -13 Q-6.2 -1 -5.4 12.6 Q1 12.4 6.7 12.8"/>
+    <path id="L06_L" transform="translate(207.4 366.8) rotate(-13)" d="M-5.6 -12.7 Q-6.1 1 -6.2 13 Q0 13 6.5 12.3"/>
+    <path id="L07_B" transform="translate(237 359.1) rotate(-15)" d="M-6.7 12.7 L-7 -12.3 C8.7 -16.5 10 -1.4 -5.7 -1 C11.9 -3 13.7 14.5 -6.7 12.7Z"/>
+    <path id="L08_E" transform="translate(259.9 350.9) rotate(-24)" d="M6 -12.8 Q-0.2 -12.3 -6.1 -12.9 L-6.9 12.6 Q0 13.3 7 12.4 M-6.4 -1 L3.7 -1.3"/>
+    <path id="L09_F" transform="translate(287.9 336.2) rotate(-32)" d="M-6.9 12.8 Q-6.5 0 -5.9 -12.8 Q-0.2 -12.3 6.5 -12.9 M-6.2 -0.4 L4.5 -0.5"/>
+    <path id="L10_I" transform="translate(300.6 327.3) rotate(-37)" d="M0.2 -12.8 Q-0.2 0 0 12.8"/>
+    <path id="L11_N" transform="translate(315.8 315) rotate(-44)" d="M-7.7 12.8 Q-7.2 1 -6.6 -12.4 C-2.4 -4 1.8 4 7.6 12.7 L6.5 -12.4"/>
+    <path id="L12_E" transform="translate(332.9 296.8) rotate(-50)" d="M5.6 -12.1 Q0 -12.6 -6 -12.3 L-6.2 12.3 Q0 12.9 6.6 12.1 M-6.1 -1 L3.7 -0.8"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "appId": "dev.cwok.yearecap",
+  "appName": "yearecap",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "loggingBehavior": "none"
+  },
+  "loggingBehavior": "none"
+}
